@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vini Vinhos — rótulos nacionais e importados selecionados em Brasília." />
+    <meta name="theme-color" content="#0d0b0a" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>Vini Vinhos | Vinhos e Espumantes</title>
+    <script>
+      // Abre já no tema salvo, sem piscar.
+      try { document.documentElement.dataset.theme = localStorage.getItem('vv-tema') === 'light' ? 'light' : 'dark'; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

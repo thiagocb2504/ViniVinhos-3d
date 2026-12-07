@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="720" viewBox="0 0 300 720">
+  <g fill="none" stroke="#A98550" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126 24h48v132c0 34 48 50 48 108v250c0 14-9 22-22 22H100c-13 0-22-8-22-22V264c0-58 48-74 48-108z"/>
+    <path d="M126 68h48"/>
+    <path d="M78 330h144M78 450h144" stroke-width="3"/>
+    <path d="M128 368h44c0 23-9 34-22 34s-22-11-22-34zM150 402v24M136 426h28" stroke-width="3"/>
+  </g>
+  <rect x="10" y="574" width="280" height="122" rx="18" fill="#2A1E17"/>
+  <g fill="#E0BD84" font-family="Arial, sans-serif" font-size="40" text-anchor="middle">
+    <text x="150" y="624">Foto</text>
+    <text x="150" y="672">indisponível</text>
+  </g>
+</svg>
