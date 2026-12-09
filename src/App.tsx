@@ -9,6 +9,7 @@ import { lenis, useRolagemSuave } from './lib/scroll';
 import Home from './pages/Home';
 
 const Catalogo = lazy(() => import('./pages/Catalogo'));
+const Vitrine = lazy(() => import('./pages/Vitrine'));
 
 function TopoAoTrocarPagina() {
   const { pathname, hash } = useLocation();
@@ -35,6 +36,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalogo" element={<Catalogo />} />
+            <Route path="/garrafa" element={<Vitrine />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

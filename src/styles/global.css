@@ -332,6 +332,12 @@ h3 { font-size: 1.6rem; }
 .ficha-texto .link-texto { width: fit-content; }
 .carregando-pagina { min-height: 100vh; }
 
+/* ---------- VITRINE (/garrafa) ---------- */
+.vitrine { position: relative; height: 100vh; height: 100svh; background: radial-gradient(50% 60% at 50% 50%, #2a1416, #0d0b0a 75%); color: #f3ede3; }
+.vitrine canvas { touch-action: none; }
+.vitrine-texto { position: absolute; top: 110px; left: max(24px, calc((100vw - 1240px) / 2)); z-index: 1; pointer-events: none; }
+.vitrine-texto h1 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 8px; }
+
 /* ---------- RESPONSIVO ---------- */
 @media (max-width: 1080px) {
   .nav { display: none; }
