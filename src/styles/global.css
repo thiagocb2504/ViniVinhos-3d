@@ -172,25 +172,64 @@ h3 { font-size: 1.6rem; }
 .historia-texto p:not(.sobretitulo) { color: var(--muted); margin-bottom: 18px; max-width: 540px; }
 .historia-texto .link-texto { margin-top: 14px; }
 
-/* ---------- ADEGA 3D ---------- */
-.adega { background: radial-gradient(70% 45% at 50% 45%, #1d1412, #0d0b0a 75%); color: var(--cream); overflow: hidden; }
+/* ---------- ADEGA: carrossel do site atual sobre a parede de adega ---------- */
+.adega { position: relative; isolation: isolate; overflow: hidden; background: #0d0907; color: var(--cream); }
+.adega-conteudo { position: relative; z-index: 1; }
 .cabeca-secao { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 30px; flex-wrap: wrap; }
 .cabeca-secao h2 { max-width: 680px; }
-.adega-palco canvas { -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 78%, transparent); }
-.adega-palco { position: relative; height: clamp(440px, 68vh, 680px); cursor: grab; touch-action: pan-y; user-select: none; }
-.adega-palco:active { cursor: grabbing; }
-.adega-carregando { display: grid; place-items: center; height: 100%; color: var(--muted); font-family: var(--serif); font-size: 1.4rem; font-style: italic; }
-.adega-dica { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); color: var(--subtle); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; pointer-events: none; }
-.adega-info { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; margin-top: 10px; }
-.seta { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid var(--line); border-radius: 50%; color: var(--cream); transition: background-color 0.3s, color 0.3s, border-color 0.3s; }
-.seta:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
-.seta svg { width: 20px; height: 20px; }
-.adega-ficha { min-height: 170px; text-align: center; display: grid; place-items: center; }
-.ficha-tipo { color: var(--gold-light); font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; }
-.adega-ficha h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); margin: 8px 0; }
-.ficha-uva { color: var(--muted); font-size: 0.92rem; }
-.ficha-acoes { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 18px; flex-wrap: wrap; }
-.ficha-preco { font-family: var(--serif); font-size: 2rem; color: var(--gold-light); }
+
+.fundo-adega { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.fundo-adega-estante { position: absolute; inset: -8% 0; width: 100%; height: 116%; opacity: 0.55; filter: blur(0.8px); }
+/* Luz: focos quentes descendo do teto, a estante some nas bordas e escurece embaixo. */
+.fundo-adega-luz { position: absolute; inset: 0; background:
+  radial-gradient(ellipse 16% 62% at 18% -4%, rgba(255, 196, 128, 0.2), transparent 72%),
+  radial-gradient(ellipse 20% 75% at 50% -6%, rgba(255, 200, 140, 0.26), transparent 74%),
+  radial-gradient(ellipse 16% 62% at 82% -4%, rgba(255, 196, 128, 0.2), transparent 72%),
+  radial-gradient(ellipse 60% 45% at 50% 58%, rgba(13, 9, 7, 0.78), transparent 78%),
+  linear-gradient(90deg, #0d0907 0%, rgba(13, 9, 7, 0.35) 22%, rgba(13, 9, 7, 0.35) 78%, #0d0907 100%),
+  linear-gradient(#0d0907 0%, rgba(13, 9, 7, 0.2) 18%, rgba(13, 9, 7, 0.35) 70%, #0d0907 100%); }
+/* Os spots no teto, com um brilho que "respira" devagar. */
+.fundo-adega-spots i { position: absolute; top: -10px; width: 60px; height: 22px; border-radius: 50%; background: radial-gradient(closest-side, #fff3dc, rgba(255, 210, 150, 0.5) 45%, transparent); filter: blur(1px); animation: spot 6s ease-in-out infinite; }
+.fundo-adega-spots i:nth-child(1) { left: calc(18% - 30px); animation-delay: -2s; }
+.fundo-adega-spots i:nth-child(2) { left: calc(50% - 30px); }
+.fundo-adega-spots i:nth-child(3) { left: calc(82% - 30px); animation-delay: -4s; }
+@keyframes spot { 50% { opacity: 0.7; } }
+
+/* CARROSSEL 3D DE GARRAFAS (lib/carrossel.ts) — mesmo visual do site atual */
+.carrossel { --cc-fade: #0d0907; position: relative; height: 620px; overflow: hidden; outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.carrossel.is-dragging { cursor: grabbing; }
+.carrossel:focus-visible { box-shadow: inset 0 0 0 2px var(--gold-light); }
+.carrossel__view { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+.carrossel__stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.45s ease; }
+.carrossel.is-ready .carrossel__stage { opacity: 1; }
+.carrossel__camera, .carrossel__ring, .carrossel__card { width: 0; height: 0; transform-style: preserve-3d; }
+.carrossel__camera { position: relative; }
+.carrossel__ring, .carrossel__card { position: absolute; left: 0; top: 0; }
+.carrossel__card { cursor: pointer; }
+.carrossel__face { position: absolute; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 22px 18px; border: 1px solid var(--line); background: radial-gradient(ellipse 62% 58% at 50% 42%, #5f4836 0%, #3a2b21 42%, #1a1411 78%, #15110f 100%); backface-visibility: hidden; -webkit-backface-visibility: hidden; outline: 1px solid transparent; transition: border-color 0.4s ease; }
+.carrossel__face--back { transform: rotateY(180deg); }
+.carrossel__card.is-front .carrossel__face:not(.carrossel__face--back) { border-color: rgba(198, 154, 87, 0.55); }
+.carrossel__face img { position: relative; max-width: 86%; max-height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; filter: brightness(1.12) contrast(1.06); }
+.carrossel__face::before { content: ''; position: absolute; left: 20%; right: 20%; bottom: 7%; height: 30px; background: radial-gradient(ellipse at center, rgba(255, 222, 176, 0.22) 0%, rgba(255, 222, 176, 0) 70%); pointer-events: none; }
+.carrossel__shade, .carrossel__inner { position: absolute; inset: 0; pointer-events: none; }
+.carrossel__shade { background: var(--cc-fade); opacity: var(--cc-depth, 0); }
+.carrossel__inner { background: #000; opacity: 0.45; }
+.carrossel__caption { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 16px; text-align: center; }
+.carrossel__subtitle { min-height: 1.2em; color: var(--muted); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.carrossel__title { max-width: 100%; font-family: var(--serif); font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.carrossel__title.is-new { animation: carrossel-titulo 0.52s cubic-bezier(0.22, 1, 0.36, 1); }
+.carrossel__title:hover + .carrossel__meta .carrossel__more span { transform: translateX(5px); }
+.carrossel__meta { display: flex; align-items: center; gap: 16px; font-size: 0.82rem; }
+.carrossel__more { color: var(--gold-light); font-weight: 600; pointer-events: none; }
+.carrossel__more span { display: inline-block; transition: transform 0.2s; }
+.carrossel__count { color: var(--subtle); font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+.carrossel__hint { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--muted); font-size: 0.78rem; letter-spacing: 0.02em; }
+.carrossel__hint svg { width: 16px; height: 16px; flex: none; color: var(--gold); animation: carrossel-toque 2.4s ease-in-out infinite; }
+@keyframes carrossel-toque { 0%, 60%, 100% { transform: none; } 70% { transform: translateY(-2px) scale(0.92); } 80% { transform: none; } }
+.carrossel__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@keyframes carrossel-titulo { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { .carrossel { height: 500px; } }
+@media (prefers-reduced-motion: reduce) { .carrossel__stage { transition: none; } .carrossel__title.is-new, .carrossel__hint svg, .fundo-adega-spots i { animation: none; } }
 
 /* ---------- EXPERIÊNCIA (papel) ---------- */
 .experiencia { background: var(--paper); color: var(--paper-ink); overflow: hidden; }
@@ -376,8 +415,6 @@ h3 { font-size: 1.6rem; }
   .nav-cta { display: none; }
   .passos { grid-template-columns: 1fr; }
   .rodape-grade { grid-template-columns: 1fr; }
-  .adega-info { gap: 10px; }
-  .seta { width: 46px; height: 46px; }
   .grade { grid-template-columns: 1fr 1fr; gap: 12px; }
   .cartao-foto { height: 210px; padding: 16px; }
   .cartao-foto img { height: 178px; }
