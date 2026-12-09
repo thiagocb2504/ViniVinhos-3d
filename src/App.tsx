@@ -7,6 +7,7 @@ import { BotaoWhatsApp } from './components/BotaoWhatsApp';
 import { AvisoIdade } from './components/AvisoIdade';
 import { lenis, useRolagemSuave } from './lib/scroll';
 import Home from './pages/Home';
+import { Seguro } from './components/Seguro';
 
 const Catalogo = lazy(() => import('./pages/Catalogo'));
 const Vitrine = lazy(() => import('./pages/Vitrine'));
@@ -35,8 +36,8 @@ export default function App() {
         <Suspense fallback={<div className="carregando-pagina" />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/catalogo" element={<Catalogo />} />
-            <Route path="/garrafa" element={<Vitrine />} />
+            <Route path="/catalogo" element={<Seguro nome="Catálogo"><Catalogo /></Seguro>} />
+            <Route path="/garrafa" element={<Seguro nome="Vitrine"><Vitrine /></Seguro>} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

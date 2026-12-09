@@ -8,8 +8,6 @@ export function Historia() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const yFoto = useTransform(scrollYProgress, [0, 1], ['-8%', '8%']);
   const yDetalhe = useTransform(scrollYProgress, [0, 1], ['30%', '-30%']);
-  const anos = useTransform(scrollYProgress, [0.1, 0.5], [2000, 2018]);
-  const anosTexto = useTransform(anos, v => Math.round(v).toString());
 
   return (
     <section className="secao historia" id="historia" ref={ref}>
@@ -19,8 +17,8 @@ export function Historia() {
             <motion.img style={{ y: yFoto, scale: 1.18 }} src="/img/brancoElecio.jpeg" alt="Branco e Lécio, idealizadores da Vini Vinhos" loading="lazy" />
           </div>
           <motion.div className="historia-ano" style={{ y: yDetalhe }} aria-hidden>
-            <motion.span>{anosTexto}</motion.span>
-            <small>do sonho à loja</small>
+            <span>2018</span>
+            <small>fundação da loja</small>
           </motion.div>
         </div>
 

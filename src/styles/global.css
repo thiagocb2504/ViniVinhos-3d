@@ -99,6 +99,15 @@ h3 { font-size: 1.6rem; }
 .link-texto span { transition: transform 0.3s var(--ease); }
 .link-texto:hover span { transform: translateX(6px); }
 
+/* ---------- TROCA DE TEMA (lib/tema.ts) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { transform-origin: var(--vt-x, 50%) var(--vt-y, 50%); }
+::view-transition-group(anel-tema), ::view-transition-new(anel-tema) { animation: none; }
+::view-transition-new(anel-tema) { transform-origin: center; }
+/* Só existe durante a troca; fora dela fica invisível (a "foto" da transição é que aparece). */
+.anel-tema { position: fixed; z-index: 9999; border-radius: 50%; pointer-events: none; view-transition-name: anel-tema; border: 2px solid #e0bd84; box-shadow: 0 0 60px 10px rgba(224, 189, 132, 0.35), inset 0 0 60px 10px rgba(224, 189, 132, 0.3); }
+html:not(:active-view-transition) .anel-tema { visibility: hidden; }
+
 /* ---------- CABEÇALHO ---------- */
 .cabecalho { position: fixed; inset: 0 0 auto; z-index: 1000; transition: background-color 0.4s, border-color 0.4s, backdrop-filter 0.4s; border-bottom: 1px solid transparent; background: linear-gradient(rgba(13, 11, 10, 0.7), transparent); }
 .cabecalho.solido { background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-color: var(--line); }
@@ -125,6 +134,7 @@ h3 { font-size: 1.6rem; }
 .botao-tema { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; color: var(--cream); transition: border-color 0.3s, transform 0.5s var(--ease); }
 .botao-tema:hover { border-color: var(--gold); transform: rotate(45deg); }
 .botao-tema svg { width: 18px; height: 18px; }
+.botao-tema-icone { display: grid; place-items: center; }
 .hamburguer { display: none; width: 44px; height: 44px; }
 .hamburguer span { display: block; width: 24px; height: 1.5px; margin: 7px auto; background: var(--cream); transition: transform 0.35s var(--ease); }
 .cabecalho.aberto .hamburguer span:first-child { transform: translateY(4.25px) rotate(45deg); }

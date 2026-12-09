@@ -93,10 +93,21 @@ export function Cabecalho() {
           <button
             type="button"
             className="botao-tema"
-            onClick={alternar}
+            onClick={e => alternar(e.currentTarget)}
             aria-label={tema === 'dark' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'}
           >
-            {tema === 'dark' ? <IconeSol /> : <IconeLua />}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={tema}
+                className="botao-tema-icone"
+                initial={{ rotate: -120, scale: 0.4, opacity: 0 }}
+                animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                exit={{ rotate: 120, scale: 0.4, opacity: 0 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {tema === 'dark' ? <IconeSol /> : <IconeLua />}
+              </motion.span>
+            </AnimatePresence>
           </button>
           <Link to="/catalogo" className="botao botao-ouro botao-pequeno nav-cta">
             Ver catálogo

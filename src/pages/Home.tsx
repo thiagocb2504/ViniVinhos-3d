@@ -9,6 +9,7 @@ import { Adega } from '../secoes/Adega';
 import { Experiencia } from '../secoes/Experiencia';
 import { ComoComprar } from '../secoes/ComoComprar';
 import { Loja } from '../secoes/Loja';
+import { Seguro } from '../components/Seguro';
 
 export default function Home() {
   const { vinhos } = useVinhos();
@@ -31,12 +32,12 @@ export default function Home() {
 
   return (
     <main>
-      <Hero vinhos={vinhos} />
-      <Historia />
-      <Adega vinhos={vinhos} />
-      <Experiencia />
-      <ComoComprar />
-      <Loja />
+      <Seguro nome="Topo"><Hero vinhos={vinhos} /></Seguro>
+      <Seguro nome="Nossa história"><Historia /></Seguro>
+      <Seguro nome="Destaques"><Adega vinhos={vinhos} /></Seguro>
+      <Seguro nome="Experiência"><Experiencia /></Seguro>
+      <Seguro nome="Como comprar"><ComoComprar /></Seguro>
+      <Seguro nome="Loja"><Loja /></Seguro>
     </main>
   );
 }
